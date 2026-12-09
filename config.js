@@ -10,7 +10,7 @@ window.EVENT = {
   apiUrl: "https://script.google.com/macros/s/AKfycbw0mwZ45Hw4aAmMwiFAGd7NIRpbkV00EKdMp_z8_UsC6FziAsSTcfYaLNNmIAH5rpOM/exec",
   // From when guests may tear off their stub at the hall door (Malaysia time).
   // The prototype ignores this so you can test any day.
-  tearOpensAt: "2026-12-17T13:00:00+08:00",
+  tearOpensAt: "2026-12-01T00:00:00+08:00",   // TEST ONLY. Real: 2026-12-17T13:00:00+08:00
 
   // ---- Identity -------------------------------------------------------
   shortTitle: "A Conversation with Lim Kit Siang",
