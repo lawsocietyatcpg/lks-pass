@@ -35,7 +35,7 @@
   /* ---------- top bar ---------- */
   .topbar{display:flex;align-items:center;gap:10px;padding:18px 20px 6px;max-width:460px;margin:0 auto}
   .topbar img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff}
-  .topbar .t1{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+  .topbar .t1{white-space:nowrap;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
   .topbar .t2{font-size:11px;color:var(--ink-2);line-height:1.2}
   .proto-flag{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.12em;background:var(--ink);color:var(--cream);padding:4px 8px;border-radius:99px}
 
@@ -59,7 +59,7 @@
 
   /* ---------- the pass (flip card) ---------- */
   .pass-stage{perspective:1600px;margin:6px auto 0;width:min(100%,400px)}
-  .pass{position:relative;width:100%;aspect-ratio:9/16;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  .pass{position:relative;width:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
         transition:transform .9s cubic-bezier(.2,.75,.25,1),height .5s cubic-bezier(.3,.7,.2,1);cursor:pointer}
   .pass.flipped{transform:rotateY(180deg)}
   .pass.enter{animation:enter 1s cubic-bezier(.2,.8,.2,1) both}
@@ -68,6 +68,8 @@
         background:var(--paper);box-shadow:0 1.6em 3.2em -1em rgba(43,33,29,.45),0 0 0 1px rgba(43,33,29,.06);
         display:flex;flex-direction:column;font-size:inherit}
   .face.back{transform:rotateY(180deg)}
+  .face.front{position:relative;inset:auto}   /* the front sets the card height; the back fills it */
+  .pass.torn .face.front{position:absolute;inset:0}
   /* subtle paper sheen */
   .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.35) 48%,rgba(255,255,255,0) 60%);
                transform:translateX(-120%);animation:sheen 5s ease-in-out 1.6s infinite}
@@ -80,9 +82,9 @@
   .p-title{padding:.9em 1.3em .2em}
   .p-title .anton{font-size:2.45em}
   .p-title .topic{font-weight:600;font-size:.72em;line-height:1.35;color:var(--ink-2);margin-top:.5em}
-  .p-panel{position:relative;margin:.8em 1.3em 0;flex:1 1 auto;min-height:8.5em;border-radius:1em 1em 1em 1em;background:var(--taupe);overflow:hidden}
+  .p-panel{position:relative;margin:.8em 1.3em 0;flex:none;height:14.5em;border-radius:1em 1em 1em 1em;background:var(--taupe);overflow:hidden}
   .p-panel .rays{position:absolute;inset:0}
-  .p-panel img.duo{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .p-panel img.duo{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
   .p-panel .names{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:1.6em .9em .6em;
                   background:linear-gradient(transparent,rgba(43,33,29,.82));color:#fff;font-size:.58em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
   .p-panel .names span:last-child{text-align:right}
@@ -101,7 +103,7 @@
   .p-details .k{font-weight:700;font-size:.52em;letter-spacing:.2em;color:var(--taupe-d);text-transform:uppercase}
   .p-details .v{font-weight:700;font-size:.74em;line-height:1.25;margin-top:.15em}
   .p-details .v small{display:block;font-weight:500;font-size:.85em;color:var(--ink-2)}
-  .p-head .atc{margin-left:auto;height:2.1em;width:auto;border-radius:.2em}
+  .p-head .atc{margin-left:auto;height:2.3em;width:auto;border-radius:.2em}
   .p-att .label{display:flex;justify-content:space-between;align-items:baseline}
   .p-att .label b{color:var(--ink);font-weight:800;letter-spacing:.12em;font-size:1.25em}
   /* tear-off stub: slide the pull-tab along the perforation, once */
@@ -111,7 +113,7 @@
   .stub .admit1 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.25em;line-height:1;letter-spacing:.02em}
   .stub .admit1 i{font-style:normal;font-weight:800;font-size:.5em;letter-spacing:.12em;color:var(--taupe-d);margin-top:.35em}
   .tearline{z-index:4;touch-action:none}
-  .tearline::before{content:"";position:absolute;left:0;right:0;top:-1.2em;bottom:-1.2em}   /* bigger finger target */
+  .tearline .hit{position:absolute;left:0;right:0;top:-1.2em;bottom:-1.2em}   /* bigger finger target; keeps the dashed ::before line in place */
   .pass,.pass *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .tearline .ripped{position:absolute;left:1.4em;top:50%;height:.42em;width:0;transform:translateY(-50%);border-radius:.1em;
      background:linear-gradient(135deg,var(--paper) 30%,transparent 30%) 0 0/.5em .5em,linear-gradient(225deg,var(--paper) 30%,transparent 30%) 0 0/.5em .5em,#D9CBBB}
@@ -130,10 +132,10 @@
   .stub-wrap .edge{position:absolute;left:0;right:0;top:-1px;height:.8em;opacity:0;z-index:1;
      background:linear-gradient(135deg,var(--paper) 33%,transparent 33%) 0 0/.7em .7em,linear-gradient(225deg,var(--paper) 33%,transparent 33%) 0 0/.7em .7em}
   /* after tearing, the pass itself becomes shorter, with a ragged bottom edge */
-  .pass.torn{aspect-ratio:auto}
+  .pass.torn{}
   .face.front > *{flex-shrink:0}
-  .face .cutedge{display:none;position:absolute;left:0;right:0;bottom:-1px;height:.42em;z-index:6;
-     background:linear-gradient(45deg,var(--cream) 25%,transparent 25%) 0 100%/.7em .7em repeat-x,linear-gradient(-45deg,var(--cream) 25%,transparent 25%) 0 100%/.7em .7em repeat-x}
+  .face .cutedge{display:none;position:absolute;left:0;right:0;bottom:-1px;height:.55em;z-index:6;filter:drop-shadow(0 -.06em 0 rgba(43,33,29,.18));
+     background:linear-gradient(45deg,var(--cream) 35%,transparent 35%) 0 100%/.8em .8em repeat-x,linear-gradient(-45deg,var(--cream) 35%,transparent 35%) 0 100%/.8em .8em repeat-x}
   .pass.torn .face{border-bottom-left-radius:0;border-bottom-right-radius:0}
   .pass.torn .face .cutedge{display:block}
   .pass.torn .tearline .ripped{display:none}
@@ -203,10 +205,10 @@
   .sim button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer}
   .sim button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
   .tl{list-style:none;margin:0;padding:0;position:relative}
-  .tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
-  .tl .bar{position:absolute;left:7px;top:10px;width:2px;height:0;background:var(--stamp);transition:height .6s}
+  .tl li:not(:last-child)::after{content:"";position:absolute;left:7px;top:13px;bottom:-13px;width:2px;background:var(--line)}
+  .tl .bar{position:absolute;left:7px;top:13px;z-index:1;width:2px;height:0;background:var(--stamp);transition:height .6s}
   .tl li{position:relative;padding:0 0 18px 32px;transition:opacity .3s}
-  .tl li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:2px solid var(--taupe);z-index:1}
+  .tl li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:var(--cream);border:2px solid var(--taupe);z-index:2}
   .tl li.hl::before{background:var(--taupe)}
   .tl li.done::before{background:var(--stamp);border-color:var(--stamp)}
   .tl li.done{opacity:.55}
@@ -225,7 +227,7 @@
   .org-cards{display:grid;gap:12px}
   .org{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px}
   .org img{width:84px;height:56px;object-fit:contain;border-radius:8px}
-  .org img.round{width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .org img.round{width:56px;height:56px;margin:0 14px;border-radius:50%;object-fit:cover}   /* same 84px slot as the wide logo, so both names line up */
   .org .n{font-weight:700;font-size:16px;line-height:1.25}
   .thanks{list-style:none;padding:0;margin:18px 0 0}
   .thanks li{padding:12px 0 12px 28px;border-bottom:1px solid var(--line);position:relative;font-size:14px}
@@ -253,8 +255,8 @@
   .modal.open{display:flex}
   .modal img{max-height:72vh;width:auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
   .modal p{color:var(--cream);text-align:center;font-size:14px;margin:0;max-width:340px}
-  .toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;transition:transform .35s}
-  .toast.show{transform:translate(-50%,0)}
+  .toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);visibility:hidden;opacity:0;background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;transition:transform .35s}
+  .toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
 
   .hidden{display:none!important}
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
@@ -327,7 +329,7 @@
             <div><div class="k">Venue</div><div class="v"><span data-bind="venue"></span><small data-bind="venueSub"></small></div></div>
           </div>
           <div class="perf tearline" id="tearline">
-            <div class="ripped" id="ripped"></div>
+            <i class="hit"></i><div class="ripped" id="ripped"></div>
             <button class="pull" id="pull" aria-label="Slide along the dotted line to tear off your stub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
           </div>
           <div class="stub-wrap" id="stubWrap">
@@ -563,7 +565,7 @@
     if (!animate) return shrinkPass();
     $("#stub").classList.add("tearing"); tick(true);
     setTimeout(() => {
-      card.style.height = FULL_EM + "em"; void card.offsetHeight;   // start from the full height…
+      card.style.height = (card.offsetHeight / (parseFloat(getComputedStyle(card).fontSize))) + "em"; void card.offsetHeight;   // start from the full height…
       shrinkPass();                                                // …and animate to the shorter one
     }, 900);
   }
@@ -726,7 +728,7 @@
     });
     // progress line: runs down to the current point in the afternoon
     requestAnimationFrame(() => {
-      const top = 10, base = tl.getBoundingClientRect().top;
+      const top = 13, base = tl.getBoundingClientRect().top;
       const dotY = li => li.getBoundingClientRect().top - base + 13;
       let h = 0;
       if (now >= last && now < last + 6*3600e3) h = dotY(items[items.length-1][0]) - top;
