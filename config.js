@@ -81,7 +81,8 @@ window.EVENT = {
 
   // ---- Acknowledgements ----------------------------------------------
   organisers: [
-    { label: "Organised by", name: "ATC Penang Law Society", logo: "assets/law-society-seal.jpg" },
+    { label: "Organised by", name: "ATC Penang Law Society", logo: "assets/law-society-seal.jpg",
+      url: "https://www.instagram.com/lawsocietyatcpg_/", linkLabel: "@lawsocietyatcpg_ on Instagram" },
     { label: "Supported by", name: "ATC Penang", logo: "assets/atc-logo.png" }
   ],
   acknowledgements: [

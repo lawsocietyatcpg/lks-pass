@@ -71,7 +71,7 @@
   .face.front{position:relative;inset:auto}   /* the front sets the card height; the back fills it */
   .pass.torn .face.front{position:absolute;inset:0}
   /* subtle paper sheen */
-  .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.35) 48%,rgba(255,255,255,0) 60%);
+  .face::after{content:none;display:none;background:none;
                transform:translateX(-120%);animation:sheen 5s ease-in-out 1.6s infinite}
   @keyframes sheen{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
 
@@ -95,9 +95,25 @@
   .perf::before{content:"";position:absolute;left:1.4em;right:1.4em;top:50%;border-top:.12em dashed var(--line)}
   .perf::after{content:"";position:absolute;inset:0;
      background:radial-gradient(circle at 0 50%,var(--cream) .8em,transparent .82em),radial-gradient(circle at 100% 50%,var(--cream) .8em,transparent .82em)}
-  .p-att{padding:.1em 1.3em 0}
+  .p-att{position:relative;padding:.1em 1.3em 0}
+  .p-att .name,.p-att .roles{margin-right:4.4em}
+  /* hot-foil seal: changes colour as the phone tilts; still when the phone is still */
+  .foil{--tx:0;--ty:0;position:absolute;right:1.3em;top:1.55em;width:3.6em;height:3.6em;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;
+     background:
+       radial-gradient(circle at calc(50% + var(--tx)*40%) calc(50% + var(--ty)*40%),rgba(255,255,255,.85),rgba(255,255,255,0) 38%),
+       conic-gradient(from calc(var(--tx)*120deg + var(--ty)*60deg),#b9975b,#e9d8a6,#9c7a3c,#f3e6c4,#a88449,#d9c08a,#b9975b);
+     box-shadow:inset 0 0 0 .12em rgba(120,90,40,.55),inset 0 .15em .3em rgba(255,255,255,.5),inset 0 -.15em .3em rgba(90,60,20,.35),0 .08em .15em rgba(43,33,29,.18);
+     transition:background .12s linear}
+  .foil img{width:100%;height:100%;display:block;border-radius:50%;filter:grayscale(1) contrast(1.6);mix-blend-mode:multiply;opacity:.85}
+  /* paper grain */
+  .pass .face,.pass .stub{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* name pressed into the paper (letterpress) */
+  .p-att .name,.p-title .anton{text-shadow:0 .03em 0 rgba(255,255,255,.75),0 -.02em .01em rgba(43,33,29,.25)}
   .p-att .label{font-weight:700;font-size:.58em;letter-spacing:.24em;color:var(--taupe-d);text-transform:uppercase}
   .p-att .name{font-size:2.1em;margin-top:.12em;word-break:break-word}
+  .roles{display:flex;flex-wrap:wrap;gap:.35em;margin-top:.55em}
+  .roles .role-chip{margin-top:0}
+  .role-chip.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 .14em var(--ink)}
   .role-chip{display:inline-block;margin-top:.55em;background:var(--ink);color:var(--cream);font-weight:700;font-size:.66em;letter-spacing:.14em;text-transform:uppercase;padding:.45em 1em;border-radius:99px}
   .p-details{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:.6em;padding:1em 1.3em 0}
   .p-details .k{font-weight:700;font-size:.52em;letter-spacing:.2em;color:var(--taupe-d);text-transform:uppercase}
@@ -107,8 +123,8 @@
   .p-att .label{display:flex;justify-content:space-between;align-items:baseline}
   .p-att .label b{color:var(--ink);font-weight:800;letter-spacing:.12em;font-size:1.25em}
   /* tear-off stub: slide the pull-tab along the perforation, once */
-  .stub-wrap{position:relative;height:5.3em;margin-top:0;transition:background .3s}
-  .stub{position:absolute;inset:0;display:flex;align-items:center;gap:1em;padding:0 1.3em .7em;transform-origin:100% 0;background:var(--paper);z-index:2}
+  .stub-wrap{position:relative;height:6em;margin-top:0;transition:background .3s}
+  .stub{position:absolute;inset:0;display:flex;align-items:center;gap:1em;padding:.5em 1.3em .5em;transform-origin:100% 0;background:var(--paper);z-index:2}
   .stub .admit1{flex:none;width:4.2em;height:4.2em;border:.14em dashed var(--taupe);border-radius:.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .stub .admit1 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.25em;line-height:1;letter-spacing:.02em}
   .stub .admit1 i{font-style:normal;font-weight:800;font-size:.5em;letter-spacing:.12em;color:var(--taupe-d);margin-top:.35em}
@@ -117,7 +133,7 @@
   .pass,.pass *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .tearline .ripped{position:absolute;left:1.4em;top:50%;height:.42em;width:0;transform:translateY(-50%);border-radius:.1em;
      background:linear-gradient(135deg,var(--paper) 30%,transparent 30%) 0 0/.5em .5em,linear-gradient(225deg,var(--paper) 30%,transparent 30%) 0 0/.5em .5em,#D9CBBB}
-  .tearline .pull{position:absolute;left:1.4em;top:50%;width:2.5em;height:2.5em;margin:-1.25em 0 0 -1.25em;border-radius:50%;border:0;padding:0;
+  .tearline .pull{position:absolute;left:2.5em;top:50%;width:2.2em;height:2.2em;margin:-1.1em 0 0 -1.1em;border-radius:50%;border:0;padding:0;
      background:var(--ink);color:var(--cream);font-size:1em;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;
      box-shadow:0 .25em .7em rgba(43,33,29,.35);animation:nudge 2.2s ease-in-out infinite}
   .tearline .pull svg{width:1.1em;height:1.1em}
@@ -150,8 +166,8 @@
   .b-body{padding:1em 1.3em 0;flex:1;display:flex;flex-direction:column}
   .b-body h3{font-size:2.1em;margin:0}
   .b-body .sub{font-weight:600;font-size:.66em;color:var(--ink-2);margin:.2em 0 .6em}
-  .b-prog{list-style:none;margin:0;padding:0}
-  .b-prog li{display:grid;grid-template-columns:7.8em 1fr;gap:.5em;padding:.42em 0;border-bottom:1px dashed var(--line);font-size:.68em;line-height:1.3}
+  .b-prog{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
+  .b-prog li{flex:1 1 auto;display:grid;grid-template-columns:7.8em 1fr;align-content:center;gap:.5em;padding:.42em 0;border-bottom:1px dashed var(--line);font-size:.68em;line-height:1.3}
   .b-prog li:last-child{border-bottom:0}
   .b-prog .tm{font-weight:700;color:var(--taupe-d);white-space:nowrap}
   .b-prog .ti{font-weight:600}
@@ -159,10 +175,12 @@
   .b-orgs{display:grid;grid-template-columns:1fr 1fr;gap:.8em;padding:0 1.3em}
   .b-orgs .k{font-weight:700;font-size:.52em;letter-spacing:.2em;color:var(--taupe-d);text-transform:uppercase}
   .b-orgs .row{display:flex;align-items:center;gap:.5em;margin-top:.3em}
+  .b-orgs .row img{flex:none;width:3.6em;height:2.2em;object-fit:contain;object-position:left center}
   .b-orgs img{height:2.2em;border-radius:.25em}
-  .b-orgs img.round{border-radius:50%}
+  .b-orgs .row img.round{width:2.2em;margin-right:1.4em;border-radius:50%;object-fit:cover}   /* same 3.6em slot as the wide logo */
   .b-orgs .n{font-weight:700;font-size:.64em;line-height:1.2}
-  .b-thanks{padding:.9em 1.3em 1.1em;font-size:.68em;color:var(--ink-2);line-height:1.45}
+  .b-thanks{padding:1.3em 1.91em 1.6em;font-size:.68em;   /* 1.91em at .68 size = the 1.3em side margin used everywhere else */
+   color:var(--ink-2);line-height:1.45}
   .b-thanks b{color:var(--ink)}
 
   .flip-hint{display:flex;justify-content:center;gap:10px;margin:18px auto 0;flex-wrap:wrap}
@@ -229,6 +247,10 @@
   .org img{width:84px;height:56px;object-fit:contain;border-radius:8px}
   .org img.round{width:56px;height:56px;margin:0 14px;border-radius:50%;object-fit:cover}   /* same 84px slot as the wide logo, so both names line up */
   .org .n{font-weight:700;font-size:16px;line-height:1.25}
+  a.org{color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  a.org:active{transform:scale(.98)}
+  a.org .ig{font-size:12px;font-weight:600;color:var(--taupe-d);margin-top:2px}
+  a.org .go{flex:none;width:20px;height:20px;margin-left:auto;color:var(--ink)}
   .thanks{list-style:none;padding:0;margin:18px 0 0}
   .thanks li{padding:12px 0 12px 28px;border-bottom:1px solid var(--line);position:relative;font-size:14px}
   .thanks li::before{content:"✦";position:absolute;left:4px;color:var(--taupe)}
@@ -319,9 +341,10 @@
           </div>
           <div class="perf"></div>
           <div class="p-att">
+            <button class="foil" id="foil" aria-label="Society seal. Tilt your phone to see the foil."><img src="assets/law-society-seal.jpg" alt=""></button>
             <div class="label"><span>Attendee</span><span>No. <b id="pNo"></b></span></div>
             <div class="anton name" id="pName"></div>
-            <div class="role-chip" id="pRole"></div>
+            <div class="roles" id="pRole"></div>
           </div>
           <div class="p-details">
             <div><div class="k">Date</div><div class="v" data-bind="dateShort"></div></div>
@@ -525,6 +548,8 @@
   }
 
   /* ---------- tear-off stub: once only, recorded on the server ---------- */
+  // "Organising Committee, Moderator" → ["Organising Committee","Moderator"]; first is the main role
+  function roleList(r){ return String(r||"Participant").split(/\s*[,/·+]\s*/).filter(Boolean).slice(0,3); }
   function hm(iso){
     return new Date(iso).toLocaleTimeString("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"numeric",minute:"2-digit",hour12:true})
       .replace(":",".").replace(/\s?(am|pm)/i," $1").toLowerCase();
@@ -540,6 +565,53 @@
   function tick(strong){
     if (navigator.vibrate) navigator.vibrate(strong ? [35,40,60] : 7);
     else { try { iosTap.click(); } catch(e){} }
+    paper(strong);
+  }
+
+  /* ---- paper sound: made on the fly (no audio files). iPhones stay quiet on silent mode. ---- */
+  let AC = null, NOISE = null;
+  function audioOn(){
+    try {
+      if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)();
+        NOISE = AC.createBuffer(1, AC.sampleRate * 1.2, AC.sampleRate);
+        const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      if (AC.state === "suspended") AC.resume();
+    } catch(e) { AC = null; }
+  }
+  function paper(rip){
+    if (!AC || AC.state !== "running") return;
+    const t = AC.currentTime, src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain();
+    src.buffer = NOISE; bp.type = "bandpass";
+    if (rip) {            // the final tear: a longer, rougher rip that falls away
+      bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(900, t + .5); bp.Q.value = .7;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + .55);
+      src.connect(bp).connect(g).connect(AC.destination); src.start(t, Math.random() * .5, .6);
+    } else {              // one perforation hole giving way
+      bp.frequency.value = 2200 + Math.random() * 1600; bp.Q.value = 1.2;
+      g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .045);
+      src.connect(bp).connect(g).connect(AC.destination); src.start(t, Math.random(), .05);
+    }
+  }
+
+  /* ---- hot-foil seal follows the phone's tilt; finger drag where tilt isn't available ---- */
+  function setupFoil(){
+    const f = $("#foil"); if (!f || f.dataset.on) return; f.dataset.on = "1";
+    let raf = 0, tx = 0, ty = 0;
+    const set = (x, y) => { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y));
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; f.style.setProperty("--tx", tx.toFixed(3)); f.style.setProperty("--ty", ty.toFixed(3)); }); };
+    let base = null;
+    const onTilt = e => { if (e.beta == null) return; if (!base) base = { b: e.beta, g: e.gamma };
+      set((e.gamma - base.g) / 25, (e.beta - base.b) / 25); };
+    const listen = () => window.addEventListener("deviceorientation", onTilt);
+    const D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === "function") {
+      // iPhone: ask only when the guest taps the seal
+      f.addEventListener("click", async e => { e.stopPropagation();
+        try { if (await D.requestPermission() === "granted") { listen(); toast("Tilt your phone to see the foil."); } } catch(_){} });
+    } else { if (D) listen(); f.addEventListener("click", e => e.stopPropagation()); }
+    // finger / mouse fallback: drag across the pass
+    card.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) { const r = card.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); } });
   }
   function tearOpen(){ return isProto || !E.tearOpensAt || Date.now() >= new Date(E.tearOpensAt).getTime(); }
   async function sendTear(){
@@ -575,7 +647,7 @@
     let dragging = false, startX = 0, x = 0, max = 0, lastTooth = 0, busy = false;
     const em = () => parseFloat(getComputedStyle(card).fontSize);
     const draw = () => {
-      pull.style.left = `calc(1.4em + ${x}px)`; rip.style.width = x + "px";
+      pull.style.left = `calc(2.5em + ${x}px)`; rip.style.width = `calc(1.1em + ${x}px)`;
       const f = max ? x / max : 0;
       stub.style.transform = `rotate(${f * 5}deg) translateY(${f * 0.3}em)`;   // peels down from the left
     };
@@ -592,9 +664,9 @@
       if (busy || dragging) return false;
       if (card.classList.contains("flipped")) return false;
       if (!tearOpen()) { toast("You can tear the stub at the hall door from " + hm(E.tearOpensAt) + " on the day."); return false; }
-      dragging = true; max = line.clientWidth - 2.8 * em();
+      dragging = true; max = line.clientWidth - 3.9 * em();
       startX = clientX - x;
-      pull.classList.add("held"); tick();
+      audioOn(); pull.classList.add("held"); tick();
       return true;
     };
     const move = clientX => {
@@ -648,11 +720,11 @@
     $("#greetWhen").textContent = fmtCheckIn(p.verifiedAt);
     $("#greetName").textContent = first + ", thank you for coming.";
     $("#pName").textContent = p.name;
-    $("#pRole").textContent = p.role;
+    const pr = $("#pRole"); pr.textContent = ""; roleList(p.role).forEach((r, i) => pr.appendChild(el("span", "role-chip" + (i ? " alt" : ""), r)));
     const no = E.passSeries + "-" + p.passNo;
     $("#pNo").textContent = no; $("#pNoStub").textContent = no; $("#pNoBack").textContent = no;
     fitCard(); fitName();
-    setupTear(p);
+    setupTear(p); setupFoil();
 
     // back of pass
     const bp = $("#backProg");
@@ -678,8 +750,12 @@
     // programme timeline
     setupSim(); renderTimeline(); setInterval(renderTimeline, 20000);
     // organisers + thanks
-    E.organisers.forEach(o => { const c=el("div","org"); const im=el("img", /seal/.test(o.logo)?"round":""); im.src=o.logo; im.alt="";
-      c.appendChild(im); const t=el("div"); t.appendChild(el("div","eyebrow",o.label)); t.appendChild(el("div","n",o.name)); c.appendChild(t); $("#orgCards").appendChild(c); });
+    E.organisers.forEach(o => { const c=el(o.url?"a":"div","org"); const im=el("img", /seal/.test(o.logo)?"round":""); im.src=o.logo; im.alt="";
+      if (o.url){ c.href=o.url; c.target="_blank"; c.rel="noopener"; c.classList.add("link"); }
+      c.appendChild(im); const t=el("div"); t.appendChild(el("div","eyebrow",o.label)); t.appendChild(el("div","n",o.name));
+      if (o.linkLabel) t.appendChild(el("div","ig",o.linkLabel)); c.appendChild(t);
+      if (o.url) c.insertAdjacentHTML("beforeend",'<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>');
+      $("#orgCards").appendChild(c); });
     E.acknowledgements.forEach(a => $("#thanksList").appendChild(el("li",null,a)));
 
     setupReveal(); setupDock();
@@ -856,8 +932,10 @@
     perforation(ctx,perfY);
     ctx.fillStyle=C.taupeD; ctx.font="700 22px Poppins"; spaced(ctx,"ATTENDEE",110,labelY,6);
     ctx.fillStyle=C.ink; ctx.font=fs+"px Anton"; lines.forEach((l,i)=>ctx.fillText(l,110,firstBase+i*lh));
-    ctx.font="700 24px Poppins"; const rt=p.role.toUpperCase(); const rw=[...rt].reduce((a,c)=>a+ctx.measureText(c).width+3,0)+56;
-    rr(ctx,110,chipTop,rw,56,28); ctx.fillStyle=C.ink; ctx.fill(); ctx.fillStyle=C.cream; spaced(ctx,rt,138,chipTop+37,3);
+    ctx.font="700 24px Poppins"; let cx=110;
+    roleList(p.role).forEach((r,i)=>{ const rt=r.toUpperCase(); const rw=[...rt].reduce((a,c)=>a+ctx.measureText(c).width+3,0)+56;
+      rr(ctx,cx,chipTop,rw,56,28); if(i){ ctx.strokeStyle=C.ink; ctx.lineWidth=3; ctx.stroke(); ctx.fillStyle=C.ink; } else { ctx.fillStyle=C.ink; ctx.fill(); ctx.fillStyle=C.cream; }
+      spaced(ctx,rt,cx+28,chipTop+37,3); cx+=rw+14; });
     // details
     const dy=1640; const cols=[[110,"DATE",E.dateShort,""],[330,"TIME",E.timeLabel,""],[620,"VENUE",E.venue,E.venueSub]];
     cols.forEach(([x,k,v,sub])=>{ ctx.fillStyle=C.taupeD; ctx.font="700 19px Poppins"; spaced(ctx,k,x,dy,5);
