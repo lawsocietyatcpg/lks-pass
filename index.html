@@ -178,6 +178,8 @@
   .b-orgs .row img{flex:none;width:3.6em;height:2.2em;object-fit:contain;object-position:left center}
   .b-orgs img{height:2.2em;border-radius:.25em}
   .b-orgs .row img.round{width:2.2em;margin-right:1.4em;border-radius:50%;object-fit:cover}   /* same 3.6em slot as the wide logo */
+  .b-orgs a.row{color:inherit;text-decoration:none}
+  .b-orgs a.row .n{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.18em}
   .b-orgs .n{font-weight:700;font-size:.64em;line-height:1.2}
   .b-thanks{padding:1.3em 1.91em 1.6em;font-size:.68em;   /* 1.91em at .68 size = the 1.3em side margin used everywhere else */
    color:var(--ink-2);line-height:1.45}
@@ -460,7 +462,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="sha256.js"></script>
-<script src="config.js"></script>
+<script src="config.js?v=20261214"></script>
 <script>
 (function(){
   const E = window.EVENT;
@@ -731,7 +733,8 @@
     E.programme.forEach(it => { const li=el("li"); li.appendChild(el("span","tm",fmtRange(it)));
       const ti=el("span","ti",it.title); if(it.note) ti.appendChild(el("small",null,it.note)); li.appendChild(ti); bp.appendChild(li); });
     const bo = $("#backOrgs");
-    E.organisers.forEach(o => { const c=el("div"); c.appendChild(el("div","k",o.label)); const r=el("div","row");
+    E.organisers.forEach(o => { const c=el("div"); c.appendChild(el("div","k",o.label)); const r=el(o.url?"a":"div","row");
+      if (o.url){ r.href=o.url; r.target="_blank"; r.rel="noopener"; r.addEventListener("click", e => e.stopPropagation()); }
       const im=el("img", /seal/.test(o.logo)?"round":""); im.src=o.logo; im.alt=""; r.appendChild(im); r.appendChild(el("div","n",o.name)); c.appendChild(r); bo.appendChild(c); });
     const bt = $("#backThanks"); bt.appendChild(el("b",null,"Thank you for joining us, " + first + ". "));
     bt.appendChild(document.createTextNode("This pass is personal to " + p.name + " and was issued on verification of attendance."));
