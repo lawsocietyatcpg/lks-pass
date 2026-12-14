@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FBF4EE">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <title>Your Event Pass · A Conversation with Tan Sri Lim Kit Siang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,9 +84,9 @@
   .p-title{padding:.9em 1.3em .2em}
   .p-title .anton{font-size:2.1em}
   .p-title .topic{font-weight:600;font-size:.72em;line-height:1.35;color:var(--ink-2);margin-top:.5em}
-  .p-panel{position:relative;margin:.8em 1.3em 0;flex:none;height:14.5em;border-radius:1em 1em 1em 1em;background:var(--taupe);overflow:hidden}
+  .p-panel{position:relative;margin:.8em 1.3em 0;flex:none;height:12.5em;border-radius:1em 1em 1em 1em;background:var(--taupe);overflow:hidden}
   .p-panel .rays{position:absolute;inset:0}
-  .p-panel img.duo{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .p-panel img.duo{position:absolute;left:50%;bottom:0;width:auto;height:100%;transform:translateX(-50%);object-fit:contain;object-position:center bottom}
   .p-panel .names{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:1.6em .9em .6em;
                   background:linear-gradient(transparent,rgba(43,33,29,.82));color:#fff;font-size:.58em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
   .p-panel .names span:last-child{text-align:right}
@@ -98,6 +100,8 @@
   .p-att{position:relative;padding:.1em 1.3em 0}
   .p-att .name,.p-att .roles{margin-right:4.4em}
   /* hot-foil seal: changes colour as the phone tilts; still when the phone is still */
+  :root{color-scheme:light only}
+  .foil,.foil img,.pass,.pass *{forced-color-adjust:none}
   .foil{--tx:0;--ty:0;position:absolute;right:1.3em;top:1.55em;width:3.6em;height:3.6em;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;
      background:
        radial-gradient(circle at calc(50% + var(--tx)*40%) calc(50% + var(--ty)*40%),rgba(255,255,255,.85),rgba(255,255,255,0) 38%),
