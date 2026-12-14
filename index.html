@@ -108,7 +108,8 @@
        conic-gradient(from calc(var(--tx)*120deg + var(--ty)*60deg),#b9975b,#e9d8a6,#9c7a3c,#f3e6c4,#a88449,#d9c08a,#b9975b);
      box-shadow:inset 0 0 0 .12em rgba(120,90,40,.55),inset 0 .15em .3em rgba(255,255,255,.5),inset 0 -.15em .3em rgba(90,60,20,.35),0 .08em .15em rgba(43,33,29,.18);
      transition:background .12s linear}
-  .foil img{width:100%;height:100%;display:block;border-radius:50%;filter:grayscale(1) contrast(1.6);mix-blend-mode:multiply;opacity:.85}
+  .foil canvas{width:100%;height:100%;display:block;border-radius:50%}
+  .foil{background:none!important;box-shadow:0 .08em .15em rgba(43,33,29,.18)!important}
   /* paper grain */
   .pass .face,.pass .stub{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   /* name pressed into the paper (letterpress) */
@@ -346,7 +347,7 @@
           </div>
           <div class="perf"></div>
           <div class="p-att">
-            <button class="foil" id="foil" aria-label="Society seal. Tilt your phone to see the foil."><img src="assets/law-society-seal.jpg" alt=""></button>
+            <button class="foil" id="foil" aria-label="Society seal. Tilt your phone to see the foil."><canvas id="foilCv" width="216" height="216"></canvas></button>
             <div class="label"><span>Attendee</span><span>No. <b id="pNo"></b></span></div>
             <div class="anton name" id="pName"></div>
             <div class="roles" id="pRole"></div>
@@ -603,7 +604,32 @@
     const f = $("#foil"); if (!f || f.dataset.on) return; f.dataset.on = "1";
     let raf = 0, tx = 0, ty = 0;
     const set = (x, y) => { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y));
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; f.style.setProperty("--tx", tx.toFixed(3)); f.style.setProperty("--ty", ty.toFixed(3)); }); };
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawFoil(tx, ty); }); };
+    // Drawn on a canvas, so phones that force "dark mode" on web pages (e.g. Samsung Internet) can't recolour it.
+    const cv = $("#foilCv"), cx = cv.getContext("2d"), W = cv.width;
+    let ink = null;   // seal artwork as dark lines on transparent, made once
+    const seal = new Image(); seal.src = "assets/law-society-seal.jpg";
+    seal.onload = () => {
+      const o = document.createElement("canvas"); o.width = o.height = W; const oc = o.getContext("2d");
+      oc.drawImage(seal, 0, 0, W, W); const d = oc.getImageData(0, 0, W, W), a = d.data;
+      for (let i = 0; i < a.length; i += 4) { const l = (a[i]*.3 + a[i+1]*.59 + a[i+2]*.11) / 255;
+        const k = Math.max(0, Math.min(1, (0.82 - l) * 2.4)); a[i] = 70; a[i+1] = 48; a[i+2] = 18; a[i+3] = Math.round(k * 235); }
+      oc.putImageData(d, 0, 0); ink = o; drawFoil(tx, ty);
+    };
+    function drawFoil(x, y){
+      const r = W / 2; cx.clearRect(0, 0, W, W); cx.save(); cx.beginPath(); cx.arc(r, r, r, 0, Math.PI * 2); cx.clip();
+      const ang = (x * 120 + y * 60) * Math.PI / 180, stops = ["#b9975b","#e9d8a6","#9c7a3c","#f3e6c4","#a88449","#d9c08a","#b9975b"];
+      let g;
+      if (cx.createConicGradient) { g = cx.createConicGradient(ang, r, r); stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c)); }
+      else { g = cx.createLinearGradient(r + Math.cos(ang) * r, r + Math.sin(ang) * r, r - Math.cos(ang) * r, r - Math.sin(ang) * r); stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c)); }
+      cx.fillStyle = g; cx.fillRect(0, 0, W, W);
+      const hx = r + x * r * .8, hy = r + y * r * .8, h = cx.createRadialGradient(hx, hy, 0, hx, hy, r * .8);
+      h.addColorStop(0, "rgba(255,255,255,.85)"); h.addColorStop(1, "rgba(255,255,255,0)"); cx.fillStyle = h; cx.fillRect(0, 0, W, W);
+      if (ink) cx.drawImage(ink, 0, 0);
+      cx.restore();
+      cx.lineWidth = W * .035; cx.strokeStyle = "rgba(120,90,40,.6)"; cx.beginPath(); cx.arc(r, r, r - cx.lineWidth / 2, 0, Math.PI * 2); cx.stroke();
+    }
+    drawFoil(0, 0);
     let base = null;
     const onTilt = e => { if (e.beta == null) return; if (!base) base = { b: e.beta, g: e.gamma };
       set((e.gamma - base.g) / 25, (e.beta - base.b) / 25); };
