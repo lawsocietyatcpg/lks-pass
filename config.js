@@ -13,7 +13,7 @@ window.EVENT = {
   tearOpensAt: "2026-12-01T00:00:00+08:00",   // TEST ONLY. Real: 2026-12-17T13:00:00+08:00
 
   // ---- Identity -------------------------------------------------------
-  shortTitle: "A Conversation with Lim Kit Siang",
+  shortTitle: "A Conversation with Tan Sri Lim Kit Siang",
   topic: "Legal Education, Parliamentary Scrutiny, and the Malaysian Constitution",
   passSeries: "LKS26",                    // prefix shown on pass numbers
   hostedBy: "ATC Penang Law Society",
@@ -41,7 +41,7 @@ window.EVENT = {
       photo: "assets/lks.jpg",
       tagline: "Malaysia's longest-serving Leader of the Opposition and the second longest-serving Member of Parliament",
       bio: [
-        "Lim Kit Siang spent more than five decades in public life. He represented several constituencies in the Dewan Rakyat and led the Opposition for longer than anyone else in Malaysia's history.",
+        "Tan Sri Lim Kit Siang spent more than five decades in public life. He represented several constituencies in the Dewan Rakyat and led the Opposition for longer than anyone else in Malaysia's history.",
         "Parliamentary accountability and constitutional government, the subjects of this afternoon's conversation, ran through much of that work."
       ]
     },
