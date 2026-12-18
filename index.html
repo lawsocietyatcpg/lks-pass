@@ -554,6 +554,9 @@
   }
 
   /* ---------- tear-off stub: once only, recorded on the server ---------- */
+  // "Mr Kuhen Gopal" → "Mr Kuhen"; "Aisyah binti Rahman" → "Aisyah"
+  function firstName(n){ const w=String(n||"").trim().split(/\s+/);
+    return /^(mr|ms|mrs|mdm|miss|dr|prof|madam)\.?$/i.test(w[0]) && w[1] ? w[0]+" "+w[1] : w[0]; }
   // "Organising Committee, Moderator" → ["Organising Committee","Moderator"]; first is the main role
   function roleList(r){ return String(r||"Participant").split(/\s*[,/·+]\s*/).filter(Boolean).slice(0,3); }
   function hm(iso){
@@ -747,7 +750,7 @@
     PASS = p;
     $("#stLoading").classList.add("hidden");
     $("#app").classList.remove("hidden"); $("#footer").classList.remove("hidden"); $("#dock").classList.add("show");
-    const first = p.name.split(" ")[0];
+    const first = firstName(p.name);
     $("#greetWhen").textContent = fmtCheckIn(p.verifiedAt);
     $("#greetName").textContent = first + ", thank you for coming.";
     $("#pName").textContent = p.name;
@@ -1003,7 +1006,7 @@
     E.organisers.forEach((o,i)=>{ const x=110+i*440; ctx.fillStyle=C.taupeD; ctx.font="700 19px Poppins"; spaced(ctx,o.label.toUpperCase(),x,oy,5);
       if(/seal/.test(o.logo)) circleImg(ctx,IMG["assets/law-society-seal.jpg"],x+44,oy+70,44); else ctx.drawImage(IMG["assets/atc-logo.png"],x,oy+26,147,88);
       ctx.fillStyle=C.ink; ctx.font="700 26px Poppins"; wrap(ctx,o.name,(/seal/.test(o.logo)?250:230)).forEach((l,j)=>ctx.fillText(l,x+(/seal/.test(o.logo)?104:164),oy+64+j*32)); });
-    ctx.fillStyle=C.ink; ctx.font="700 28px Poppins"; const first=p.name.split(" ")[0];
+    ctx.fillStyle=C.ink; ctx.font="700 28px Poppins"; const first=firstName(p.name);
     const ty=Math.min(oy+200,1740); ctx.fillText("Thank you for joining us, "+first+".",110,ty);
     ctx.fillStyle=C.ink2; ctx.font="500 23px Poppins";
     wrap(ctx,"This pass is personal to "+p.name+" and was issued on verification of attendance.",860).forEach((l,i)=>ctx.fillText(l,110,ty+40+i*32));
